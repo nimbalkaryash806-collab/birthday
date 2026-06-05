@@ -1,0 +1,500 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Shrushti 🎂</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+.hero-bg{
+    background:
+    radial-gradient(circle at top left,#ec489940,transparent 35%),
+    radial-gradient(circle at bottom right,#8b5cf640,transparent 35%);
+}
+
+.glass{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.fade-up{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s ease;
+}
+
+.fade-up.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.gallery-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    cursor:pointer;
+    height:420px;
+    background:#111827;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    transition:.5s;
+}
+
+.gallery-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 50px rgba(236,72,153,.35);
+}
+
+.gallery-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.gallery-card:hover img{
+    transform:scale(1.12);
+}
+
+.gallery-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.85),
+        transparent 60%
+    );
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    transition:.5s;
+}
+
+.gallery-card:hover .gallery-overlay{
+    opacity:1;
+}
+
+.gallery-text{
+    color:white;
+    font-weight:600;
+    font-size:1.1rem;
+    transform:translateY(20px);
+    transition:.4s;
+}
+
+.gallery-card:hover .gallery-text{
+    transform:translateY(0);
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ec4899;
+    animation:floatUp linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+.lightbox{
+    display:none;
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-20px;
+    z-index:999;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.glow{
+    text-shadow:
+    0 0 10px rgba(255,255,255,.4),
+    0 0 20px rgba(236,72,153,.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONFETTI -->
+<div id="confetti-container"></div>
+
+<!-- HERO -->
+<section class="hero-bg min-h-screen flex items-center justify-center text-center px-6">
+
+<div>
+
+<img
+src="IMG-5.jpeg"
+class="w-48 h-48 rounded-full mx-auto object-cover border-[6px] border-pink-400 shadow-[0_0_40px_rgba(236,72,153,.6)] hover:scale-110 transition duration-500">
+
+<h1 class="text-5xl md:text-7xl font-extrabold mt-8 glow">
+🎉 Happy Birthday Shrushti 🎉
+</h1>
+
+<p class="text-gray-300 max-w-2xl mx-auto mt-6 text-lg">
+A beautiful day for an amazing person.
+May your life be filled with happiness, success,
+laughter, and countless unforgettable memories.
+💜
+</p>
+
+<button onclick="scrollToGallery()"
+class="mt-8 bg-pink-500 hover:bg-pink-600 transition px-8 py-4 rounded-full font-semibold shadow-lg">
+Explore Photos ❤️
+</button>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallerySection" class="py-24 px-6">
+
+<h2 class="text-4xl font-bold text-center mb-16">
+✨ Your Favorite Moments
+</h2>
+
+<div class="gallery max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="gallery-card" onclick="openImage('IMG-1.jpeg')">
+    <img src="IMG-1.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">Beautiful Smile ✨</div>
+    </div>
+</div>
+
+<div class="gallery-card" onclick="openImage('IMG-2.jpeg')">
+    <img src="IMG-2.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">Favorite Memory ❤️</div>
+    </div>
+</div>
+
+<div class="gallery-card" onclick="openImage('IMG-3.jpeg')">
+    <img src="IMG-3.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">Simply Amazing 💜</div>
+    </div>
+</div>
+
+<div class="gallery-card" onclick="openImage('IMG-4.jpeg')">
+    <img src="IMG-4.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">A Special Moment 🌸</div>
+    </div>
+</div>
+
+<div class="gallery-card" onclick="openImage('IMG-6.jpeg')">
+    <img src="IMG-6.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">Pure Happiness 🌈</div>
+    </div>
+</div>
+
+<div class="gallery-card" onclick="openImage('IMG-7.jpeg')">
+    <img src="IMG-7.jpeg">
+    <div class="gallery-overlay">
+        <div class="gallery-text">Forever Wonderful ✨</div>
+    </div>
+</div>
+
+</div>
+
+
+</section>
+
+<!-- FUN FACTS -->
+<section class="py-24 px-6">
+
+<h2 class="text-4xl font-bold text-center mb-16">
+🌟 About Shrushti
+</h2>
+
+<div class="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+
+<div class="glass p-6 rounded-3xl text-center">
+💖
+<h3 class="font-bold mt-4">Personality</h3>
+<p>Kind & Caring</p>
+</div>
+
+<div class="glass p-6 rounded-3xl text-center">
+😊
+<h3 class="font-bold mt-4">Smile</h3>
+<p>Brightens Every Room</p>
+</div>
+
+<div class="glass p-6 rounded-3xl text-center">
+🌈
+<h3 class="font-bold mt-4">Vibe</h3>
+<p>Positive Energy</p>
+</div>
+
+<div class="glass p-6 rounded-3xl text-center">
+✨
+<h3 class="font-bold mt-4">Special Trait</h3>
+<p>Absolutely Amazing</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- COUNTDOWN -->
+<section class="py-24 text-center px-6">
+
+<h2 class="text-4xl font-bold mb-12">
+🎂 Countdown To Shrushti's Birthday
+</h2>
+
+<div
+id="countdown"
+class="glass inline-block px-10 py-8 rounded-3xl text-3xl font-bold">
+Loading...
+</div>
+
+</section>
+
+<!-- MESSAGE -->
+<section class="py-24 px-6">
+
+<div class="glass max-w-4xl mx-auto p-10 rounded-3xl text-center">
+
+<h2 class="text-4xl font-bold mb-8">
+💖 A Special Message
+</h2>
+
+<p class="text-lg text-gray-300 leading-9">
+
+Happy Birthday Shrushti ❤️
+
+Thank you for all the smiles, laughter,
+and wonderful memories.
+
+You are truly one of the most amazing people
+I've ever known.
+
+May this birthday bring you happiness,
+success, peace, good health,
+and everything you've been wishing for.
+
+Keep smiling.
+Keep shining.
+Keep being the incredible person you are.
+
+Enjoy your special day to the fullest! 🎂✨
+
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-10 text-gray-400">
+Once Again Happy Birtday Shrushti 🎂✨
+</footer>
+
+<!-- LIGHTBOX -->
+<div
+id="lightbox"
+class="lightbox fixed inset-0 bg-black/90 items-center justify-center z-50">
+
+<img
+id="lightbox-img"
+class="max-w-[90%] max-h-[90%] rounded-2xl">
+
+</div>
+
+<script>
+
+/* Scroll */
+
+function scrollToGallery(){
+    document
+    .getElementById("gallerySection")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+/* Fade Animation */
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".glass").forEach(el=>{
+    el.classList.add("fade-up");
+    observer.observe(el);
+});
+
+/* Lightbox */
+
+function openImage(src){
+
+document
+.getElementById("lightbox")
+.classList.add("active");
+
+document
+.getElementById("lightbox-img")
+.src=src;
+
+}
+
+document
+.getElementById("lightbox")
+.addEventListener("click",()=>{
+
+document
+.getElementById("lightbox")
+.classList.remove("active");
+
+});
+
+/* Birthday Countdown */
+/* Change year if needed */
+
+const birthday = new Date("June 7, 2026 00:00:00");
+
+function updateCountdown(){
+
+const now = new Date();
+
+const diff = birthday - now;
+
+if(diff <= 0){
+
+document.getElementById("countdown").innerHTML =
+"🎉 HAPPY BIRTHDAY SHRUSHTI! 🎂💜";
+
+return;
+
+}
+
+const days =
+Math.floor(diff/(1000*60*60*24));
+
+const hours =
+Math.floor(
+(diff%(1000*60*60*24))
+/
+(1000*60*60)
+);
+
+const mins =
+Math.floor(
+(diff%(1000*60*60))
+/
+(1000*60)
+);
+
+const secs =
+Math.floor(
+(diff%(1000*60))
+/
+1000
+);
+
+document.getElementById("countdown").innerHTML =
+`${days}d ${hours}h ${mins}m ${secs}s`;
+
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Confetti */
+
+for(let i=0;i<100;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=
+["#ec4899","#8b5cf6","#facc15","#34d399"]
+[Math.floor(Math.random()*4)];
+
+c.style.opacity=Math.random();
+
+c.style.animationDuration=
+(4+Math.random()*6)+"s";
+
+document
+.getElementById("confetti-container")
+.appendChild(c);
+
+}
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+    heart.remove();
+},8000);
+
+},800);
+
+</script>
+
+</body>
+</html>
+```
